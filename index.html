@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3000 Words Vocabulary - Select Letter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at bottom, #1B2838 0%, #090A0F 100%);
+            overflow-x: hidden;
+        }
+
+        .space-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 10px 20px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #c4b5fd 30%, #f9a8d4 60%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1rem;
+        }
+
+        .units-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .unit-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+            text-decoration: none;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+
+        .unit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .unit-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 50px var(--glow);
+        }
+
+        .unit-number {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .unit-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .unit-title .emoji {
+            font-size: 2rem;
+        }
+
+        .unit-description {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .unit-stats {
+            display: flex;
+            gap: 15px;
+            margin-top: auto;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+        }
+
+        .stat i {
+            color: var(--accent);
+        }
+
+        /* Unit colors */
+        .unit-1 {
+            --gradient: linear-gradient(90deg, #e11d48, #9333ea);
+            --glow: rgba(225, 29, 72, 0.3);
+            --accent: #e11d48;
+        }
+
+        .progress-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-bar-mini {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill-mini {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.8rem;
+            min-width: 35px;
+            text-align: right;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .units-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="space-bg"></div>
+
+    <div class="container">
+        <!-- Quay lại file gốc mà user đã dùng, có thể là /lv5.html -->
+        <a href="../lv5.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Quay lại Learning Hub
+        </a>
+
+        <header>
+            <h1>📚 3000 Words Vocabulary</h1>
+            <p>Chọn Chữ cái để bắt đầu học từ vựng</p>
+        </header>
+
+        <div class="units-grid">
+            <a href="A.html" class="unit-card unit-1" data-letter="A">
+                <span class="unit-number">Letter A</span>
+                <div class="unit-title">
+                    <span class="emoji">🅰️</span>
+                    Words starting with A
+                </div>
+                <p class="unit-description">Học các từ vựng bắt đầu bằng chữ A kèm giải nghĩa tiếng Anh</p>
+                <div class="unit-stats">
+                    <span class="stat"><i class="fas fa-book"></i> <span id="total-a">135</span> từ</span>
+                </div>
+                <div class="progress-indicator">
+                    <div class="progress-bar-mini">
+                        <div class="progress-fill-mini" id="progress-A"></div>
+                    </div>
+                    <span class="progress-text" id="progress-text-A">0%</span>
+                </div>
+            </a>
+            <!-- Các chữ cái khác có thể thêm sau -->
+        </div>
+
+        <footer>
+            <p>💡 Click vào ký tự để bắt đầu học từ vựng qua phương pháp cụm từ</p>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+        // Load and display progress for letter A
+        const letter = 'A';
+        const storageKey = 'letterALearned';
+        const learned = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        
+        // Use vocabularyData from data.js
+        const total = vocabularyData.length;
+        document.getElementById('total-a').textContent = total;
+        
+        const percent = total === 0 ? 0 : Math.round((learned.length / total) * 100);
+
+        const progressBar = document.getElementById(`progress-${letter}`);
+        const progressText = document.getElementById(`progress-text-${letter}`);
+
+        if (progressBar) progressBar.style.width = percent + '%';
+        if (progressText) progressText.textContent = percent + '%';
+    </script>
+</body>
+
+</html>
